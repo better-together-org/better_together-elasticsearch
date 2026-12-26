@@ -51,12 +51,12 @@ end
 
 The concern is included into the host model during `to_prepare`, so it can safely live in the app and reload in development.
 
-## Testing
+## Running the specs
 
-Run the extension specs through the repo's compose harness after adding the optional gem to your bundle:
+The specs boot Community Engine's dummy app at the commit pinned by `CE_REF` in the `Gemfile`:
 
 ```bash
-bin/dc-run bundle exec prspec gems/better_together-elasticsearch/spec
-SEARCH_BACKEND=elasticsearch ENABLE_ELASTICSEARCH_TESTS=true bin/dc-run \
-  bundle exec prspec gems/better_together-elasticsearch/spec/integration
+bin/dc build test
+bin/dc-setup                        # create the test database (once)
+bin/dc-run bundle exec rspec spec
 ```
