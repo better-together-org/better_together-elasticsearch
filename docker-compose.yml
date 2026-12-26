@@ -31,12 +31,15 @@ services:
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
       REDIS_URL: redis://redis:6379/0
+      SEARCH_BACKEND: elasticsearch
+      ELASTICSEARCH_URL: http://elasticsearch:9200
       HOME: /tmp
     # Run as the host user so files written to the bind mount (log, tmp, coverage) are not root-owned.
     user: '${DC_UID:-1000}:${DC_GID:-1000}'
     depends_on:
       - db
       - redis
+      - elasticsearch
 
   db:
     image: imresamu/postgis:17-recent
@@ -44,6 +47,13 @@ services:
       POSTGRES_PASSWORD: postgres
     volumes:
       - db-data:/var/lib/postgresql/data
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.3
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
 
   redis:
     image: redis:7.2-alpine
