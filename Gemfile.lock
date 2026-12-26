@@ -380,7 +380,7 @@ GEM
     et-orbi (1.4.2)
       tzinfo
     event_stream_parser (1.0.2)
-    excon (1.13.0)
+    excon (1.24.0)
     execjs (2.10.0)
     factory_bot (6.5.5)
       activesupport (>= 6.1.0)
