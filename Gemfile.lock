@@ -970,7 +970,7 @@ GEM
       tins (~> 1)
     terminal-table (4.0.0)
       unicode-display_width (>= 1.1.1, < 4)
-    test-prof (1.6.3)
+    test-prof (1.7.1)
       logger
     thor (1.5.0)
     thread (0.2.2)
